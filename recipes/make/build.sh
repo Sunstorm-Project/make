@@ -1,7 +1,7 @@
 PKG_CODE="SSTmake"
 VERSION="4.4.1"
 URL="https://ftpmirror.gnu.org/gnu/make/make-4.4.1.tar.gz"
-SHA256=""
+SHA256="dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3"
 
 build_make() {
     banner "Building: make ${VERSION}"
@@ -9,6 +9,7 @@ build_make() {
     rm -rf "$dest" "${WORK}/make-${VERSION}"
 
     download "${URL}" "${SOURCES}/make-${VERSION}.tar.gz"
+    verify_sha256 "${SOURCES}/make-${VERSION}.tar.gz" "${SHA256}"
     cd "$WORK" && tar xf "${SOURCES}/make-${VERSION}.tar.gz"
 
     # Patch K&R getenv() declaration in old gnulib code — GCC 15 treats
